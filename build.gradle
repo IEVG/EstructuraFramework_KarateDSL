@@ -1,0 +1,35 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.feisa.karate'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation 'com.intuit.karate:karate-junit5:1.4.1'
+    testImplementation 'net.masterthought:cucumber-reporting:5.10.2'
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+
+}
+
+test {
+    useJUnitPlatform()
+    systemProperty("karate.env", System.properties.getProperty("karate.env"))
+    systemProperty("baseUrl", System.properties.getProperty("baseUrl"))
+    systemProperty("user", System.properties.getProperty("user"))
+    outputs.upToDateWhen { false }
+}
+
+sourceSets{
+    test{
+        resources{
+            srcDir file('src/test/java')
+            exclude '**/*.java'
+        }
+    }
+}
