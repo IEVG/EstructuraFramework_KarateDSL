@@ -15,7 +15,7 @@ public class RegressionRunner {
     static {
         //@BeforeAll
         paymetMock = MockServer.feature("classpath:com/isa/api/mocks/fake-payment.feature").http(8081).build();
-        inventoryMock = MockServer.feature("classpath.com/isa/api/mocks/fake-inventory.feature").http(8082).build();
+        inventoryMock = MockServer.feature("classpath:com/isa/api/mocks/fake-inventory.feature").http(8082).build();
         log.info("Mock servers running at 8081 & 8082");
     }
 
@@ -30,7 +30,6 @@ public class RegressionRunner {
     Karate runRegression() {
         log.info("Running Karate test in environments: {}", System.getProperty("karate.env"));
         return Karate.run("classpath:com/isa/api/features")
-                .tags("@regression", "~@ignore")
-                .relativeTo(getClass());
+                .tags("@regression", "~@ignore");
     }
 }

@@ -2,7 +2,8 @@ Feature: Get all photos
   Background:
     * url photosBaseUrl
     * call read('classpath:com/isa/api/common/headers.feature')
-    Scenario: get first 10 photos
+  @regression
+  Scenario: get first 10 photos
       #Given path ''
       When method get
       Then status 200
